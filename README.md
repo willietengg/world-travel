@@ -58,3 +58,15 @@ cd ~/AI/Lab/World-Travel && python3 -m http.server 5180 --bind 127.0.0.1
 - `cities.js`：飞进国家后显示城市：一直显示名字的只有首都 + 最大的 5 个城市，其他城市是小点，鼠标 / 手指 / 手势光标靠近时才出现名字。资料来自 Natural Earth（公开免费）。
 - `trail.js`：鼠标 / 手指 / 手势光标经过的地方会拖出一道流星光（写实版白蓝色彗星 + 小火花，卡通版彩虹拖尾 + 小星星）。
 - 手机和电脑都能用；手机上用手指拖动和点。要在手机上开，需要把网站放上网（https），本机的 localhost 只有这台电脑能开。
+
+## 授权
+
+代码用 [MIT 授权](LICENSE)：可以免费使用、修改、转发，包括商用，只要保留版权声明。
+
+用到的别人的资料和工具，各有自己的条款：
+
+- 卫星图：Esri World Imagery（画面左下角有标注，使用要遵守 Esri 的条款）
+- 国家和城市资料：Natural Earth（公共领域）
+- 地球贴图：three-globe 范例图（MIT）
+- 3D：three.js（MIT）；地图投影：d3-geo（ISC）、topojson-client（ISC）、world-atlas（ISC）
+- 手势追踪：Google MediaPipe（Apache 2.0）
