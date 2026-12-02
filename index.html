@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#000000" />
+  <title>World Travel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="style.css?v=12" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "d3-geo": "https://cdn.jsdelivr.net/npm/d3-geo@3.1.0/+esm",
+        "topojson-client": "https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/+esm"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="scene"></div>
+  <div id="vignette"></div>
+  <div id="spaceTag"></div>
+
+  <div id="loading" data-i18n="loading">正在准备地球…</div>
+
+  <header id="brand">
+    <div class="title">World Travel</div>
+    <div id="stats"></div>
+  </header>
+
+  <div id="actions">
+    <button id="langBtn" class="btn seg-btn" aria-label="Language"><span class="seg" data-v="zh">中文</span><span class="sep">/</span><span class="seg" data-v="en">EN</span></button>
+    <button id="styleBtn" class="btn seg-btn" aria-label="Style"><span class="seg" data-v="real" data-i18n="styleReal">写实</span><span class="sep">/</span><span class="seg" data-v="fun" data-i18n="styleFun">好玩</span></button>
+    <button id="saveBtn" class="btn primary" data-i18n="save">＋ 保存照片</button>
+    <button id="handBtn" class="btn" data-i18n="hand">✋ 手势</button>
+  </div>
+
+  <!-- 搜索：国家或城市 -->
+  <div id="searchBox" class="glass">
+    <span class="s-ico">⌕</span>
+    <input id="searchInput" type="search" data-i18n-ph="searchAll" autocomplete="off" spellcheck="false" />
+    <div id="searchResults" class="glass hidden"></div>
+  </div>
+
+  <!-- 相册上方的信息条 -->
+  <div id="albumBar" class="glass hidden">
+    <button id="backBtn" class="btn small" data-i18n="back">← 地球</button>
+    <div class="album-text">
+      <div id="albumTitle"></div>
+      <div id="albumSub"></div>
+    </div>
+    <button id="layoutBtn" class="btn small">排成一排排</button>
+    <button id="addHere" class="btn small primary" data-i18n="addHere">＋ 加照片</button>
+  </div>
+
+  <div id="albumEmpty" class="hidden">
+    <div class="big" data-i18n="emptyBig">这里还没有照片</div>
+    <button id="addEmpty" class="btn primary" data-i18n="addEmpty">＋ 加照片到这个国家</button>
+  </div>
+
+  <!-- 放大缩小（飞进国家后才出现） -->
+  <div id="zoomCtl" class="glass">
+    <button id="zoomIn" class="btn icon" aria-label="zoom in">＋</button>
+    <button id="zoomOut" class="btn icon" aria-label="zoom out">－</button>
+  </div>
+
+  <!-- 点城市后出现的小卡片：上传照片到这个城市 -->
+  <div id="cityCard" class="glass hidden">
+    <div class="cc-head">
+      <div>
+        <div id="ccName"></div>
+        <div id="ccSub"></div>
+      </div>
+      <button id="ccClose" class="btn icon" aria-label="close">✕</button>
+    </div>
+    <button id="ccAdd" class="btn primary wide" data-i18n="cityAdd">＋ 上传照片到这里</button>
+  </div>
+
+  <!-- 保存照片的侧边栏 -->
+  <aside id="savePanel" class="glass hidden">
+    <div class="panel-head">
+      <b data-i18n="saveTitle">保存旅游照片</b>
+      <button id="saveClose" class="btn icon" aria-label="close">✕</button>
+    </div>
+    <p class="muted" data-i18n="saveStep1"></p>
+    <input id="countrySearch" type="search" data-i18n-ph="searchCountry" autocomplete="off" />
+    <div id="countryList"></div>
+    <div id="pickedRow"><span data-i18n="picked">已选：</span><b id="pickedName">—</b></div>
+    <div id="cityPick" class="hidden">
+      <p class="muted" data-i18n="cityOptional"></p>
+      <input id="citySearch" type="search" data-i18n-ph="searchCity" autocomplete="off" />
+      <div id="cityList"></div>
+    </div>
+    <button id="pickFiles" class="btn primary wide" disabled data-i18n="pickFiles">② 选择照片</button>
+    <p class="muted small" data-i18n="localOnly"></p>
+  </aside>
+
+  <input id="fileInput" type="file" accept="image/*" multiple hidden />
+
+  <!-- 单张照片放大 -->
+  <div id="lightbox" class="hidden">
+    <img id="lbImg" alt="" />
+    <div class="lb-bar">
+      <span id="lbCap"></span>
+      <button id="lbDelete" class="btn small danger" data-i18n="lbDelete">删除这张</button>
+      <button id="lbClose" class="btn small" data-i18n="lbClose">关闭</button>
+    </div>
+  </div>
+
+  <!-- 摄像头小窗 -->
+  <div id="camBox" class="glass hidden">
+    <video id="cam" playsinline muted></video>
+    <canvas id="camDraw" width="640" height="480"></canvas>
+    <div id="gestureLabel" data-i18n="gNone">没看到手</div>
+  </div>
+
+  <div id="cursor" class="hidden"><div class="ring"></div><div class="dot"></div></div>
+  <div id="tip" class="hidden"></div>
+  <div id="hint"></div>
+  <div id="attrib" class="hidden" data-i18n="attrib"></div>
+  <div id="toast" class="hidden"></div>
+
+  <script type="module" src="app.js?v=49"></script>
+</body>
+</html>
