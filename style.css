@@ -398,3 +398,8 @@ body.searching #albumEmpty, body.searching #cityCard { display: none !important;
 .seg-btn .seg:hover { color: rgba(255, 255, 255, 0.75); }
 .seg-btn .seg.active { color: #fff; font-weight: 600; text-shadow: 0 0 10px rgba(255, 255, 255, 0.55); }
 .seg-btn .sep { color: rgba(255, 255, 255, 0.25); font-weight: 400; }
+
+/* 作者署名 */
+#credit { display: inline-block; margin-top: 3px; font-size: 11px; color: rgba(255,255,255,0.38); text-decoration: none; pointer-events: auto; letter-spacing: 0.3px; transition: color 0.2s; }
+#credit:hover { color: rgba(255,255,255,0.85); }
+body.toon #credit { color: rgba(255,255,255,0.6); }

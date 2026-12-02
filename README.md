@@ -1,72 +1,87 @@
 # World Travel 🌍
 
-在线版：<https://willietengg.github.io/world-travel/>（电脑和手机都能开；照片只存在各自的浏览器里）
+**English** · [中文](README.zh-CN.md)
 
-一个网页：画面中间是一整粒写实地球，后面是银河星空（星云、远处星系、偶尔有流星）。每个人可以按国家存自己的旅游照片，用手势转地球、看照片。
+Made by [@willietengg](https://github.com/willietengg)
 
-## 怎么打开
+**Live:** <https://willietengg.github.io/world-travel/> (works on computer and phone; photos stay in each person's own browser)
 
-摄像头只能在 `localhost` 上用，所以要先开一个本地小服务器（Mac 自带 Python）：
+A realistic 3D globe floating in a starry sky. Save your travel photos by country or city, then spin the globe and fly into places with your mouse, your finger, or hand gestures in front of the camera.
+
+## Features
+
+- Realistic globe with day/night lights, clouds, oceans and terrain, in a hand-drawn Milky Way sky
+- Random space events: planets, nebulae, black holes, comets, UFOs, meteor showers and more, in four rarity levels
+- Fly into a country to see it from above, with sharp satellite imagery and city names
+- Save photos by country or by city; city photos sit next to their city on the map
+- Hand gestures through your camera (no installing anything)
+- Two styles: **Realistic** and **Fun** (bright colours, cute faces, sticker photos)
+- A meteor trail follows your mouse, finger or hand
+- Chinese and English interface
+- Search any country or city
+
+## Run it on your computer
+
+The camera only works on `https` or `localhost`, so start a small local server (Python comes with macOS):
 
 ```bash
-cd ~/AI/Lab/World-Travel && python3 -m http.server 5180 --bind 127.0.0.1
+cd world-travel && python3 -m http.server 5180 --bind 127.0.0.1
 ```
 
-然后用 Chrome 打开 <http://localhost:5180>，按右上角「✋ 开启手势」，允许摄像头。
+Then open <http://localhost:5180> in Chrome, press **✋ Gestures** at the top right, and allow the camera.
 
-## 手势
+## Hand gestures
 
-| 手势 | 在地球页 | 在照片页 |
+| Gesture | On the globe | In a country |
 |---|---|---|
-| ✋ 张开手，上下左右移 | 转地球 | 移动地图（像拖地图一样） |
-| ☝️ 一根手指，指着停约 0.8 秒（光圈转满） | 飞进那个国家，从上往下看，照片散落在旁边 | 放大那张照片；指着城市就打开上传卡片 |
-| ✊ 握拳 | 地球乱乱转（放开拳头就慢慢停下来） | 照片排成一排排 |
-| ✌️ 食指 + 中指，往下滑 | — | 回到地球（有照片放大时先关掉照片） |
-| 👋 整只手快速往左或往右挥 | — | 也可以回到地球 |
+| ✋ Open hand, move it | Turn the globe | Move the map |
+| ☝️ Point one finger and hold (about 0.8 s, until the ring fills) | Fly into that country | Enlarge that photo, or open a city's upload card |
+| ✊ Fist | The globe spins wildly (let go and it slows down) | Arrange photos in rows |
+| ✌️ Index + middle finger, swipe down | — | Back to the globe (closes an open photo first) |
+| 👋 Wave your whole hand left or right | — | Also back to the globe |
 
-手势有防抖：手停住时地球和光标不会抖；追踪偶尔丢一两帧、或一两帧认错手势，不会跳掉。快速挥手要往同一个方向挥过画面约 30%，来回晃不算。
+Gestures are smoothed: the globe and cursor stay still when your hand is still, and a lost frame or a wrong guess for a frame or two won't break anything. A wave has to cross about 30% of the frame in one direction; shaking back and forth doesn't count.
 
-用鼠标也可以：拖动转、点国家或照片、Esc 回去、按 G 切换圆圈和排列。
+Mouse works too: drag to turn, click a country or photo, `Esc` to go back, `G` to switch between scattered and rows.
 
-最上面有搜索栏：可以打中文或英文搜国家或城市（例如 日本、成都、Tokyo），选了就飞过去；选城市会直接放大到那里，并打开上传照片的卡片。按 `/` 也可以直接开始打字。
+The search bar at the top takes country or city names in Chinese or English (e.g. Japan, Chengdu, 东京). Pick one and the globe flies there; picking a city zooms right in and opens its upload card. Press `/` to start typing.
 
-飞进国家后可以自由看：滚轮 / 触控板双指 / 手机双指捏 / 右边 ＋ − 按钮放大缩小，拖动移动地图。越放大，显示越多城市名字和小点；停下来后会自动换成那个地方的清晰卫星图（最清楚可以看到城市里面）。
+Inside a country you can look around freely: scroll, pinch, or the ＋ − buttons to zoom, drag to move. The closer you zoom, the more city names and dots appear, and the sharper the satellite image gets.
 
-## 存照片（可以按城市）
+## Saving photos
 
-- 右上角「＋ 保存照片」→ 选国家（在地球上点、用手指指着，或搜索）→ 可以再选城市（例如 成都、重庆，不选就是整个国家）→ 选照片
-- 或者飞进国家后，直接点地图上的城市（名字或小点）→「＋ 上传照片到这里」
-- 存到城市的照片会围在那个城市旁边；有照片的城市名字一直显示，旁边有照片数
-- 也可以打开某个国家后按「＋ 加照片」
-- 也可以直接把照片拖进网页
-- 照片会缩到 1600px，存在**这台电脑这个浏览器的 IndexedDB** 里，不会上传，换浏览器或换电脑就看不到
-- iPhone 的 HEIC 照片在 Chrome 打不开，要先转成 JPG（或用 Safari）
+- **＋ Add photos** at the top right → pick a country (click it, point at it, or search) → optionally pick a city → choose photos
+- Or fly into a country, click a city, then **＋ Add photos here**
+- Or open a country and press **＋ Add**, or drag photos onto the page
+- Photos are shrunk to 1600 px and saved in **this browser's IndexedDB** on this device. Nothing is uploaded, so another browser or device won't see them.
+- iPhone HEIC photos don't open in Chrome; convert them to JPG first (or use Safari)
 
-## 文件
+## Options in the address bar
 
-- `index.html`：页面结构
-- `style.css`：样式
-- `app.js`：地球、星空、相册、手势逻辑
-- 用到的库都从 CDN 加载：three.js、d3-geo、topojson-client、world-atlas（jsDelivr / npm），MediaPipe 手势追踪（Google 官方模型）
-- 地球贴图（白天、夜晚灯光、云、海洋、地形）来自 three-globe 的示例图；放大到国家时的高清卫星图来自 Esri World Imagery（画面左下角有标注）
-- 星空和银河是程序画出来的，不用图片，所以放大也清楚
-- `space.js`：太空随机事件。每次打开挑 0–2 个背景（太阳、行星、月亮、光环行星、星云、双星、黑洞、虫洞、脉冲星、外星母舰），之后每隔 8–24 秒飞过一样东西（卫星、流星雨、彗星、小行星、UFO、火箭、超新星、外星舰队、宇宙水母、彩虹彗星）。方向、大小、距离、速度、颜色、路线都随机，组合有上万种。
-- 稀有度：普通 / 少见 / 罕见 / 传说。罕见和传说出现时左上角会跳出小标签。传说级（外星母舰、宇宙水母、彩虹彗星）大约开很多次才碰到一次。
-- 右上角「🧸 卡通 / 🌍 写实」可以切换两种风格（会记住上次选的；网址加 `?style=toon` 直接开卡通版）。卡通版：鲜艳的地球 + 描边、一团团的云、彩色星云、五角星星星、行星和太阳有可爱的脸（会眨眼）、照片是白色贴纸框。
-- `i18n.js`：中文 / English 界面（右上角切换，会记住；网址加 `?lang=en` 或 `?lang=zh`）。国家名、城市名也跟着换。
-- `data/places.json`：中英文国家名和 7342 个城市（从 Natural Earth 整理出来，公开资料）
-- `cities.js`：飞进国家后显示城市：一直显示名字的只有首都 + 最大的 5 个城市，其他城市是小点，鼠标 / 手指 / 手势光标靠近时才出现名字。资料来自 Natural Earth（公开免费）。
-- `trail.js`：鼠标 / 手指 / 手势光标经过的地方会拖出一道流星光（写实版白蓝色彗星 + 小火花，卡通版彩虹拖尾 + 小星星）。
-- 手机和电脑都能用；手机上用手指拖动和点。要在手机上开，需要把网站放上网（https），本机的 localhost 只有这台电脑能开。
+- `?lang=en` or `?lang=zh`: interface language
+- `?style=toon`: open in the Fun style
 
-## 授权
+## Files
 
-代码用 [MIT 授权](LICENSE)：可以免费使用、修改、转发，包括商用，只要保留版权声明。
+- `index.html`: page layout
+- `style.css`: styles
+- `app.js`: globe, sky, albums and gestures
+- `space.js`: random space events
+- `cities.js`: city names and dots inside a country
+- `trail.js`: the meteor trail
+- `i18n.js`: Chinese and English text
+- `data/places.json`: country names in both languages and 7,342 cities (from Natural Earth)
 
-用到的别人的资料和工具，各有自己的条款：
+All libraries load from CDNs, so there is nothing to install or build.
 
-- 卫星图：Esri World Imagery（画面左下角有标注，使用要遵守 Esri 的条款）
-- 国家和城市资料：Natural Earth（公共领域）
-- 地球贴图：three-globe 范例图（MIT）
-- 3D：three.js（MIT）；地图投影：d3-geo（ISC）、topojson-client（ISC）、world-atlas（ISC）
-- 手势追踪：Google MediaPipe（Apache 2.0）
+## License
+
+Code by [@willietengg](https://github.com/willietengg), under the [MIT License](LICENSE): you can use, change and share it for free, including commercially, as long as you keep the copyright notice.
+
+Data and tools from others keep their own terms:
+
+- Satellite imagery: Esri World Imagery (credited at the bottom left of the page; use follows Esri's terms)
+- Countries and cities: Natural Earth (public domain)
+- Globe textures: three-globe example images (MIT)
+- 3D: three.js (MIT); map projection: d3-geo (ISC), topojson-client (ISC), world-atlas (ISC)
+- Hand tracking: Google MediaPipe (Apache 2.0)
