@@ -1,0 +1,397 @@
+{
+"source": "Small countries and territories missing from the 110m world map; centre = capital or largest city (Natural Earth).",
+"countries": [
+{
+"a3": "ABW",
+"en": "Aruba",
+"zh": "阿鲁巴",
+"lon": -70.029,
+"lat": 12.53,
+"sov": "NLD"
+},
+{
+"a3": "ALD",
+"en": "Åland Islands",
+"zh": "奥兰群岛",
+"lon": 19.949,
+"lat": 60.097,
+"sov": "ALD"
+},
+{
+"a3": "AND",
+"en": "Andorra",
+"zh": "安道尔",
+"lon": 1.516,
+"lat": 42.5,
+"sov": "AND"
+},
+{
+"a3": "ASM",
+"en": "American Samoa",
+"zh": "美属萨摩亚",
+"lon": -170.707,
+"lat": -14.277,
+"sov": "USA"
+},
+{
+"a3": "ATG",
+"en": "Antigua and Barbuda",
+"zh": "安提瓜和巴布达",
+"lon": -61.85,
+"lat": 17.118,
+"sov": "ATG"
+},
+{
+"a3": "BHR",
+"en": "Bahrain",
+"zh": "巴林",
+"lon": 50.583,
+"lat": 26.236,
+"sov": "BHR"
+},
+{
+"a3": "BMU",
+"en": "Bermuda",
+"zh": "百慕大",
+"lon": -64.784,
+"lat": 32.294,
+"sov": "GBR"
+},
+{
+"a3": "BRB",
+"en": "Barbados",
+"zh": "巴巴多斯",
+"lon": -59.617,
+"lat": 13.102,
+"sov": "BRB"
+},
+{
+"a3": "COK",
+"en": "Cook Islands",
+"zh": "库克群岛",
+"lon": -159.785,
+"lat": -21.196,
+"sov": "NZL"
+},
+{
+"a3": "COM",
+"en": "Comoros",
+"zh": "科摩罗",
+"lon": 43.24,
+"lat": -11.704,
+"sov": "COM"
+},
+{
+"a3": "CPV",
+"en": "Cape Verde",
+"zh": "佛得角",
+"lon": -23.517,
+"lat": 14.917,
+"sov": "CPV"
+},
+{
+"a3": "CUW",
+"en": "Curaçao",
+"zh": "库拉索",
+"lon": -69.02,
+"lat": 12.2,
+"sov": "NLD"
+},
+{
+"a3": "CYM",
+"en": "Cayman Islands",
+"zh": "开曼群岛",
+"lon": -81.33,
+"lat": 19.28,
+"sov": "GBR"
+},
+{
+"a3": "DMA",
+"en": "Dominica",
+"zh": "多米尼克",
+"lon": -61.387,
+"lat": 15.301,
+"sov": "DMA"
+},
+{
+"a3": "FRO",
+"en": "Faroe Islands",
+"zh": "法罗群岛",
+"lon": -6.82,
+"lat": 62.03,
+"sov": "DNK"
+},
+{
+"a3": "FSM",
+"en": "Micronesia",
+"zh": "密克罗尼西亚",
+"lon": 158.15,
+"lat": 6.917,
+"sov": "FSM"
+},
+{
+"a3": "GIB",
+"en": "Gibraltar",
+"zh": "直布罗陀",
+"lon": -5.378,
+"lat": 36.132,
+"sov": "GBR"
+},
+{
+"a3": "GRD",
+"en": "Grenada",
+"zh": "格林纳达",
+"lon": -61.742,
+"lat": 12.053,
+"sov": "GRD"
+},
+{
+"a3": "GUM",
+"en": "Guam",
+"zh": "关岛",
+"lon": 144.75,
+"lat": 13.47,
+"sov": "USA"
+},
+{
+"a3": "HKG",
+"en": "Hong Kong",
+"zh": "香港",
+"lon": 114.183,
+"lat": 22.307,
+"sov": "CHN"
+},
+{
+"a3": "IMN",
+"en": "Isle of Man",
+"zh": "马恩岛",
+"lon": -4.48,
+"lat": 54.15,
+"sov": "GBR"
+},
+{
+"a3": "KIR",
+"en": "Kiribati",
+"zh": "基里巴斯",
+"lon": 173.018,
+"lat": 1.338,
+"sov": "KIR"
+},
+{
+"a3": "KNA",
+"en": "Saint Kitts and Nevis",
+"zh": "圣基茨和尼维斯",
+"lon": -62.717,
+"lat": 17.302,
+"sov": "KNA"
+},
+{
+"a3": "LCA",
+"en": "Saint Lucia",
+"zh": "圣卢西亚",
+"lon": -61.0,
+"lat": 14.002,
+"sov": "LCA"
+},
+{
+"a3": "LIE",
+"en": "Liechtenstein",
+"zh": "列支敦士登",
+"lon": 9.517,
+"lat": 47.134,
+"sov": "LIE"
+},
+{
+"a3": "MAC",
+"en": "Macau",
+"zh": "澳门",
+"lon": 113.545,
+"lat": 22.203,
+"sov": "CHN"
+},
+{
+"a3": "MCO",
+"en": "Monaco",
+"zh": "摩纳哥",
+"lon": 7.407,
+"lat": 43.74,
+"sov": "MCO"
+},
+{
+"a3": "MDV",
+"en": "Maldives",
+"zh": "马尔代夫",
+"lon": 73.5,
+"lat": 4.167,
+"sov": "MDV"
+},
+{
+"a3": "MHL",
+"en": "Marshall Islands",
+"zh": "马绍尔群岛",
+"lon": 171.38,
+"lat": 7.103,
+"sov": "MHL"
+},
+{
+"a3": "MLT",
+"en": "Malta",
+"zh": "马耳他",
+"lon": 14.515,
+"lat": 35.9,
+"sov": "MLT"
+},
+{
+"a3": "MNP",
+"en": "Northern Mariana Islands",
+"zh": "北马里亚纳群岛",
+"lon": 145.751,
+"lat": 15.211,
+"sov": "USA"
+},
+{
+"a3": "MUS",
+"en": "Mauritius",
+"zh": "毛里求斯",
+"lon": 57.5,
+"lat": -20.167,
+"sov": "MUS"
+},
+{
+"a3": "NIU",
+"en": "Niue",
+"zh": "纽埃",
+"lon": -169.914,
+"lat": -19.066,
+"sov": "NZL"
+},
+{
+"a3": "PLW",
+"en": "Palau",
+"zh": "帕劳",
+"lon": 134.627,
+"lat": 7.487,
+"sov": "PLW"
+},
+{
+"a3": "PYF",
+"en": "French Polynesia",
+"zh": "法属波利尼西亚",
+"lon": -149.567,
+"lat": -17.533,
+"sov": "FRA"
+},
+{
+"a3": "SGP",
+"en": "Singapore",
+"zh": "新加坡",
+"lon": 103.854,
+"lat": 1.295,
+"sov": "SGP"
+},
+{
+"a3": "SGS",
+"en": "South Georgia",
+"zh": "南乔治亚岛",
+"lon": -36.508,
+"lat": -54.281,
+"sov": "GBR"
+},
+{
+"a3": "SJM",
+"en": "Svalbard",
+"zh": "斯瓦尔巴",
+"lon": 15.55,
+"lat": 78.217,
+"sov": "NOR"
+},
+{
+"a3": "SMR",
+"en": "San Marino",
+"zh": "圣马力诺",
+"lon": 12.442,
+"lat": 43.936,
+"sov": "SMR"
+},
+{
+"a3": "STP",
+"en": "São Tomé and Príncipe",
+"zh": "圣多美和普林西比",
+"lon": 6.733,
+"lat": 0.333,
+"sov": "STP"
+},
+{
+"a3": "SYC",
+"en": "Seychelles",
+"zh": "塞舌尔",
+"lon": 55.45,
+"lat": -4.617,
+"sov": "SYC"
+},
+{
+"a3": "TCA",
+"en": "Turks and Caicos Islands",
+"zh": "特克斯和凯科斯群岛",
+"lon": -71.136,
+"lat": 21.466,
+"sov": "GBR"
+},
+{
+"a3": "TKL",
+"en": "Tokelau",
+"zh": "托克劳",
+"lon": -172.498,
+"lat": -8.549,
+"sov": "NZL"
+},
+{
+"a3": "TON",
+"en": "Tonga",
+"zh": "汤加",
+"lon": -175.221,
+"lat": -21.139,
+"sov": "TON"
+},
+{
+"a3": "TUV",
+"en": "Tuvalu",
+"zh": "图瓦卢",
+"lon": 179.217,
+"lat": -8.517,
+"sov": "TUV"
+},
+{
+"a3": "VAT",
+"en": "Vatican City",
+"zh": "梵蒂冈",
+"lon": 12.453,
+"lat": 41.903,
+"sov": "VAT"
+},
+{
+"a3": "VCT",
+"en": "Saint Vincent and the Grenadines",
+"zh": "圣文森特和格林纳丁斯",
+"lon": -61.212,
+"lat": 13.148,
+"sov": "VCT"
+},
+{
+"a3": "VIR",
+"en": "U.S. Virgin Islands",
+"zh": "美属维尔京群岛",
+"lon": -64.75,
+"lat": 17.75,
+"sov": "USA"
+},
+{
+"a3": "WSM",
+"en": "Samoa",
+"zh": "萨摩亚",
+"lon": -171.739,
+"lat": -13.842,
+"sov": "WSM"
+}
+]
+}

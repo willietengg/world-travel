@@ -70,9 +70,34 @@ Inside a country you can look around freely: scroll, pinch, or the ＋ − butto
 - `cities.js`: city names and dots inside a country
 - `trail.js`: the meteor trail
 - `i18n.js`: Chinese and English text
+- `footprint.js`: countries you've been to, sorting by place, the sorting page and share cards
+- `data/extra-countries.json`: small countries and territories too small for the world map (Singapore, Maldives, Macau…)
 - `data/places.json`: country names in both languages and 7,342 cities (from Natural Earth)
 
 All libraries load from CDNs, so there is nothing to install or build.
+
+## Mac app: Footprint
+
+The `mac/` folder is a native Mac app built from the same page. It's called **Footprint**: a travel album that keeps your original photos and videos inside the app.
+
+- **Add photos & videos** (or drag photos, videos or whole folders onto the window). The app reads where and when each one was taken and sorts it by country and city on its own (e.g. Tokyo, Osaka), with no internet needed. Anything without a location goes to **Others**.
+- **Sort**: filter by month and place, tick photos (Shift selects a range), then put them into a country and city.
+- **Countries you've been to**: asked on first open and shown as "20 / 195 countries". Click the numbers to change them. Countries with photos count automatically.
+- **Share** one country or one city as a picture (1080×1350, sized for Instagram) through the Mac share menu (AirDrop, Messages, Photos…).
+- **Desktop widget**: countries, photos, videos, memories.
+- Hand gestures and the camera are switched off in the app for now.
+
+Build it:
+
+```bash
+./mac/fetch-vendor.sh
+```
+
+Then open `mac/Footprint.xcodeproj` in Xcode and press Run. The first command only needs to run once; it downloads three.js, d3, the globe textures and the font into `mac/vendor`.
+
+The widget needs an Apple developer team. In Xcode ▸ Signing & Capabilities, pick your team for both targets (`Footprint` and `FootprintWidget`), add **App Groups** with `group.com.willietengg.footprint`, and the widget will show your real numbers.
+
+For development: `WT_SELFTEST=1 mac/build/Build/Products/Debug/Footprint.app/Contents/MacOS/Footprint` imports test photos and a test video, checks where they were sorted, then removes them.
 
 ## License
 

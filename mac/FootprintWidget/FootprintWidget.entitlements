@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+	<!-- Reads the numbers the app shares: needs an Apple developer team. In Xcode ▸ Signing & Capabilities, pick your team,
+	     then add "App Groups" with group.com.willietengg.footprint (for both Footprint and FootprintWidget). -->
+</dict>
+</plist>

@@ -1,5 +1,5 @@
 // Draws the app icon: a real-looking globe (from the day texture) in a starry rounded square.
-// swift mac/make-icon.swift  →  writes every size into WorldTravel/Assets.xcassets/AppIcon.appiconset
+// swift mac/make-icon.swift  →  writes every size into Footprint/Assets.xcassets/AppIcon.appiconset
 import Foundation
 import CoreGraphics
 import ImageIO
@@ -7,7 +7,7 @@ import UniformTypeIdentifiers
 
 let here = URL(fileURLWithPath: CommandLine.arguments[0]).deletingLastPathComponent()
 let texURL = here.appendingPathComponent("vendor/img/earth-blue-marble.jpg")
-let outDir = here.appendingPathComponent("WorldTravel/Assets.xcassets/AppIcon.appiconset")
+let outDir = here.appendingPathComponent("Footprint/Assets.xcassets/AppIcon.appiconset")
 
 guard let src = CGImageSourceCreateWithURL(texURL as CFURL, nil),
       let tex = CGImageSourceCreateImageAtIndex(src, 0, nil) else { fatalError("run ./fetch-vendor.sh first") }

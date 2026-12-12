@@ -8,9 +8,11 @@
 	<!-- Satellite imagery (Esri) is loaded from the internet -->
 	<key>com.apple.security.network.client</key>
 	<true/>
-	<!-- Read the photos the user picks or drops in -->
-	<key>com.apple.security.files.user-selected.read-only</key>
+	<!-- Read the photos the user picks or drops in; save share cards where the user chooses -->
+	<key>com.apple.security.files.user-selected.read-write</key>
 	<true/>
+	<!-- Shares the numbers with the desktop widget: needs an Apple developer team. In Xcode ▸ Signing & Capabilities, pick your team,
+	     then add "App Groups" with group.com.willietengg.footprint (for both Footprint and FootprintWidget). -->
 	<!-- No camera for now: hand gestures are switched off in the app -->
 </dict>
 </plist>

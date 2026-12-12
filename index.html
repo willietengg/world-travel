@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" />
-  <link rel="stylesheet" href="style.css?v=14" />
+  <link rel="stylesheet" href="style.css?v=16" />
   <script type="importmap">
     {
       "imports": {
@@ -36,6 +36,7 @@
   <div id="actions">
     <button id="langBtn" class="btn seg-btn" aria-label="Language"><span class="seg" data-v="zh">中文</span><span class="sep">/</span><span class="seg" data-v="en">EN</span></button>
     <button id="styleBtn" class="btn seg-btn" aria-label="Style"><span class="seg" data-v="real" data-i18n="styleReal">写实</span><span class="sep">/</span><span class="seg" data-v="fun" data-i18n="styleFun">好玩</span></button>
+    <button id="sortBtn" class="btn native-only"><span data-i18n="sort">🗂 整理</span><span id="sortBadge" class="badge hidden"></span></button>
     <button id="saveBtn" class="btn primary" data-i18n="save">＋ 保存照片</button>
     <button id="handBtn" class="btn" data-i18n="hand">✋ 手势</button>
   </div>
@@ -55,6 +56,7 @@
       <div id="albumSub"></div>
     </div>
     <button id="layoutBtn" class="btn small">排成一排排</button>
+    <button id="shareBtn" class="btn small" data-i18n="share">分享</button>
     <button id="addHere" class="btn small primary" data-i18n="addHere">＋ 加照片</button>
   </div>
 
@@ -79,6 +81,7 @@
       <button id="ccClose" class="btn icon" aria-label="close">✕</button>
     </div>
     <button id="ccAdd" class="btn primary wide" data-i18n="cityAdd">＋ 上传照片到这里</button>
+    <button id="ccShare" class="btn wide" data-i18n="cityShare">分享这个城市</button>
   </div>
 
   <!-- 保存照片的侧边栏 -->
@@ -105,10 +108,51 @@
   <!-- 单张照片放大 -->
   <div id="lightbox" class="hidden">
     <img id="lbImg" alt="" />
+    <video id="lbVideo" class="hidden" controls playsinline></video>
     <div class="lb-bar">
       <span id="lbCap"></span>
       <button id="lbDelete" class="btn small danger" data-i18n="lbDelete">删除这张</button>
       <button id="lbClose" class="btn small" data-i18n="lbClose">关闭</button>
+    </div>
+  </div>
+
+  <!-- 整理照片（Mac app）：按月份、地点筛选，打勾，放到国家 / 城市 -->
+  <div id="sorter" class="hidden">
+    <div class="sorter-panel glass">
+      <div class="sorter-head">
+        <b data-i18n="sortTitle">整理照片和视频</b>
+        <span id="sorterCount" class="muted"></span>
+        <button id="sorterClose" class="btn icon" aria-label="close">✕</button>
+      </div>
+      <div class="sorter-filters">
+        <select id="sfPlace" aria-label="place"></select>
+        <select id="sfMonth" aria-label="month"></select>
+        <label class="chk"><input type="checkbox" id="sfAll" /> <span data-i18n="selectAll">全选</span></label>
+        <span class="muted small" data-i18n="sortHelp"></span>
+      </div>
+      <div id="sorterGrid"></div>
+      <div id="sorterBar" class="hidden">
+        <span id="sbCount"></span>
+        <span class="muted" data-i18n="moveTo">放到：</span>
+        <div class="pick"><input id="sbCountry" type="search" data-i18n-ph="pickCountry" autocomplete="off" /><div id="sbCountryList" class="sugg glass hidden"></div></div>
+        <div class="pick"><input id="sbCity" type="search" data-i18n-ph="pickCity" autocomplete="off" disabled /><div id="sbCityList" class="sugg glass hidden"></div></div>
+        <button id="sbApply" class="btn primary small" data-i18n="moveBtn" disabled>放进去</button>
+        <button id="sbDelete" class="btn small danger" data-i18n="deleteSel">删除</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 去过的国家：第一次打开时问；按上面的数字可以再改 -->
+  <div id="visited" class="hidden">
+    <div class="visited-panel glass">
+      <div class="sorter-head">
+        <b data-i18n="visitedTitle">你去过哪些国家？</b>
+        <button id="visitedClose" class="btn icon" aria-label="close">✕</button>
+      </div>
+      <p class="muted" data-i18n="visitedSub"></p>
+      <input id="visitedSearch" type="search" data-i18n-ph="searchCountry" autocomplete="off" />
+      <div id="visitedList"></div>
+      <div class="visited-foot"><span id="visitedCount"></span><button id="visitedDone" class="btn primary" data-i18n="done">完成</button></div>
     </div>
   </div>
 
@@ -125,6 +169,6 @@
   <div id="attrib" class="hidden" data-i18n="attrib"></div>
   <div id="toast" class="hidden"></div>
 
-  <script type="module" src="app.js?v=50"></script>
+  <script type="module" src="app.js?v=52"></script>
 </body>
 </html>

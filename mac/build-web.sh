@@ -37,6 +37,8 @@ for a, b in rep.items():
   assert a in s, 'not found in index.html: ' + a
   s = s.replace(a, b)
 s = re.sub(r'\s*<link rel="preconnect"[^>]*>', '', s)
+s = s.replace('<title>World Travel</title>', '<title>Footprint</title>')
+s = s.replace('<div class="title">World Travel</div>', '<div class="title">Footprint</div>')
 switch = ('  <script>window.WT_APP = { gestures: false }; '
           'document.documentElement.classList.add("mac-app");</script>\n')
 s = s.replace('  <link rel="stylesheet" href="./vendor/fonts/fredoka.css"', switch + '  <link rel="stylesheet" href="./vendor/fonts/fredoka.css"', 1)

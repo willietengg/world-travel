@@ -1,15 +1,19 @@
 // World Travel — 写实半粒地球 + 银河星空 + 按国家存照片 + 手势控制
 import * as THREE from 'three';
-import { geoEquirectangular, geoPath, geoContains, geoBounds, geoCentroid, geoArea } from 'd3-geo';
+import { geoEquirectangular, geoPath, geoContains, geoBounds, geoCentroid, geoArea, geoCircle } from 'd3-geo';
 import { feature } from 'topojson-client';
 import { createSpace } from './space.js?v=7';
 import { createTrail } from './trail.js?v=1';
 import { createCities } from './cities.js?v=13';
-import { t, getLang, setLang, applyI18n } from './i18n.js?v=7';
+import { t, getLang, setLang, applyI18n } from './i18n.js?v=8';
+import { initFootprint } from './footprint.js?v=4';
 
 // Mac app 版会在载入前设定 window.WT_APP：用 app 里面的本地文件；手势和摄像头先关掉
 const APP = window.WT_APP || null;
 const GESTURES = !APP || !!APP.gestures;
+// 在 Mac app 里：照片和视频存在 app 里，用 fp('命令') 跟 app 说话（会回一个 Promise）
+const fp = APP && window.webkit?.messageHandlers?.fp ? (cmd, args = {}) => window.webkit.messageHandlers.fp.postMessage({ cmd, ...args }) : null;
+const NATIVE = !!fp;
 const IMG = APP ? './vendor/' : 'https://cdn.jsdelivr.net/npm/three-globe@2.31.1/example/';
 const ATLAS = APP ? './vendor/countries-110m.json' : 'https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json';
 const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/';
@@ -28,7 +32,32 @@ const IS_MOBILE = matchMedia('(pointer: coarse)').matches || Math.min(screen.wid
 const TAU = Math.PI * 2;
 
 // ───────────────────────── 照片存储（IndexedDB，存在这台电脑的浏览器里） ─────────────────────────
-const store = await (async () => {
+// Mac app：照片记录在 app 里（原文件在 media/，预览图在 thumbs/）
+function nativeStore(all) {
+  const s = {
+    all,
+    add(recs) { s.all.push(...recs); },
+    async list(country) { return s.all.filter((r) => r.country === country); },
+    async remove(id) { return s.removeMany([id]); },
+    async removeMany(ids) {
+      await fp('remove', { ids });
+      const gone = new Set(ids);
+      s.all = s.all.filter((r) => !gone.has(r.id));
+    },
+    async update(ids, patch) {
+      await fp('update', { ids, patch });
+      const want = new Set(ids);
+      for (const r of s.all) if (want.has(r.id)) Object.assign(r, patch);
+    },
+    async counts() {
+      const m = new Map();
+      for (const r of s.all) if (r.country) m.set(r.country, (m.get(r.country) || 0) + 1);
+      return m;
+    },
+  };
+  return s;
+}
+const store = NATIVE ? nativeStore(await fp('list')) : await (async () => {
   let db = null;
   try {
     db = await new Promise((res, rej) => {
@@ -116,11 +145,22 @@ const places = await fetch('data/places.json?v=3').then((r) => r.json());
 for (const c of countries) {
   c.info = places.countries[c.key] || places.countries['name:' + c.name] || { en: c.name, zh: c.name, a3: '' };
 }
+// 小国家和地区（世界地图上太小没有画，例如新加坡、马尔代夫、澳门）：用首都附近一个小圆圈代替
+const extra = await fetch('data/extra-countries.json?v=1').then((r) => r.json());
+for (const x of extra.countries) {
+  const f = { type: 'Feature', id: 'x:' + x.a3, properties: { name: x.en }, geometry: geoCircle().center([x.lon, x.lat]).radius(0.3)() };
+  const b = geoBounds(f);
+  countries.push({ key: 'x:' + x.a3, name: x.en, f, small: true, bounds: b, mainBounds: b, viewBounds: b,
+    centroid: [x.lon, x.lat], viewCenter: [x.lon, x.lat], info: { en: x.en, zh: x.zh, a3: x.a3 } });
+}
+countries.sort((a, b) => a.name.localeCompare(b.name));
 const cname = (c) => (c ? (getLang() === 'zh' ? c.info.zh : c.info.en) : '');
 const byKey = new Map(countries.map((c) => [c.key, c]));
 
 function countryAt(lon, lat) {
+  for (const c of countries) if (c.small && geoContains(c.f, [lon, lat])) return c; // 小国家先看（例如香港在中国旁边）
   for (const c of countries) {
+    if (c.small) continue;
     const [[w, s], [e, n]] = c.bounds;
     if (lat < s - 0.5 || lat > n + 0.5) continue;
     const inLon = w <= e ? lon >= w - 0.5 && lon <= e + 0.5 : lon >= w - 0.5 || lon <= e + 0.5;
@@ -130,6 +170,7 @@ function countryAt(lon, lat) {
 }
 
 let counts = new Map();
+let fpUI = null; // Footprint 的新功能（去过的国家、整理、分享），开始时才设定
 
 // ───────────────────────── 场景 ─────────────────────────
 const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -780,6 +821,14 @@ function drawBase() {
   const toon = TOON.value > 0.5;
   ctx.clearRect(0, 0, w, h);
   ctx.lineJoin = 'round';
+  const been = fpUI ? fpUI.visitedSet() : new Set();
+  for (const c of countries) {
+    if (counts.has(c.key) || !been.has(c.key)) continue; // 去过、还没有照片：淡淡地填一点
+    ctx.beginPath();
+    path(c.f);
+    ctx.fillStyle = toon ? 'rgba(255, 200, 120, 0.22)' : 'rgba(170, 210, 255, 0.09)';
+    ctx.fill();
+  }
   for (const c of countries) {
     if (counts.has(c.key)) continue;
     ctx.beginPath();
@@ -1232,7 +1281,7 @@ function disposeItem(it) {
   it.glow.geometry.dispose();
   it.glow.material.dispose();
   it.tex.dispose();
-  URL.revokeObjectURL(it.url);
+  if (it.url.startsWith('blob:')) URL.revokeObjectURL(it.url);
   photoGroup.remove(it.mesh);
 }
 
@@ -1269,7 +1318,7 @@ async function openAlbum(c, { keepMode = false, focus = null } = {}) {
   const recs = (await store.list(c.key)).sort((a, b) => a.addedAt - b.addedAt);
   if (token !== album.token) return;
   const items = await Promise.all(recs.map(async (rec) => {
-    const url = URL.createObjectURL(rec.blob);
+    const url = rec.blob ? URL.createObjectURL(rec.blob) : `thumbs/${rec.id}.jpg`;
     const t = await loader.loadAsync(url);
     t.colorSpace = THREE.SRGBColorSpace;
     t.anisotropy = maxAniso;
@@ -1490,6 +1539,7 @@ function updateHint() {
 }
 
 function updateStats() {
+  if (fpUI) return fpUI.afterChange(false);
   let total = 0;
   for (const v of counts.values()) total += v;
   $('#stats').textContent = t('stats', { c: counts.size, p: total });
@@ -1527,7 +1577,7 @@ const cityName = (city) => (city ? (getLang() === 'zh' ? city.zh || city.en : ci
 function citiesOfCountry(c) {
   const a3 = c.info.a3;
   return places.cities
-    .filter((x) => x[6] === a3)
+    .filter((x) => x[6] === a3 || (a3 === 'SDS' && x[6] === 'SSD'))
     .map((x) => ({ id: `${x[6]}:${x[0]}`, en: x[0], zh: x[1], lon: x[2], lat: x[3], pop: x[4], cap: x[5] }))
     .sort((a, b) => (b.cap === 2) - (a.cap === 2) || b.pop - a.pop);
 }
@@ -1619,6 +1669,7 @@ function focusCountry(c) {
 // 选照片：记住要存到哪个国家、哪个城市
 let fileTarget = null;
 function chooseFilesFor(c, city = null) {
+  if (NATIVE) { closeSavePanel(); fpUI.importPick(c ? { c, city } : null); return; }
   fileTarget = { c, city };
   $('#fileInput').value = '';
   $('#fileInput').click();
@@ -1668,7 +1719,12 @@ const lightbox = { open: false, item: null };
 function openLightbox(it) {
   lightbox.open = true;
   lightbox.item = it;
-  $('#lbImg').src = it.url;
+  const video = it.rec.kind === 'video';
+  const full = it.rec.file ? `media/${it.rec.file}` : it.url; // app 里看原图 / 原视频
+  $('#lbImg').classList.toggle('hidden', video);
+  $('#lbVideo').classList.toggle('hidden', !video);
+  if (video) { $('#lbVideo').src = full; $('#lbVideo').play().catch(() => {}); }
+  else $('#lbImg').src = full;
   const d = new Date(it.rec.taken || it.rec.addedAt);
   const c = byKey.get(it.rec.country);
   const where = [it.rec.city ? cityName(it.rec.city) : '', c ? cname(c) : it.rec.countryName].filter(Boolean).join(getLang() === 'zh' ? '，' : ', ');
@@ -1680,12 +1736,17 @@ function closeLightbox() {
   if (!lightbox.open) return;
   lightbox.open = false;
   lightbox.item = null;
+  $('#lbVideo').pause();
+  $('#lbVideo').removeAttribute('src');
   $('#lightbox').classList.add('hidden');
   updateHint();
 }
 
 // 按钮
-$('#saveBtn').onclick = () => (save.open ? closeSavePanel() : openSavePanel(hovered));
+$('#saveBtn').onclick = () => (NATIVE ? fpUI.importPick() : save.open ? closeSavePanel() : openSavePanel(hovered));
+$('#sortBtn').onclick = () => fpUI.openSorter();
+$('#shareBtn').onclick = () => album.country && fpUI.shareCard(album.country);
+$('#ccShare').onclick = () => cityCard.city && album.country && fpUI.shareCard(album.country, cityCard.city);
 $('#saveClose').onclick = closeSavePanel;
 $('#countrySearch').oninput = renderCountryList;
 $('#citySearch').oninput = renderCityList;
@@ -1704,7 +1765,8 @@ $('#lbDelete').onclick = async () => {
   await store.remove(it.rec.id);
   closeLightbox();
   await refreshCounts();
-  openAlbum(album.country, { keepMode: true });
+  if (album.open) openAlbum(album.country, { keepMode: true });
+  if (fpUI?.sorterOpen) fpUI.openSorter();
 };
 $('#handBtn').onclick = () => (hand.on ? stopHand() : startHand());
 if (!GESTURES) $('#handBtn').style.display = 'none';
@@ -1741,6 +1803,7 @@ $('#ccAdd').onclick = () => cityCard.city && album.country && chooseFilesFor(alb
 
 // ───── 搜索：国家或城市（中文、英文都可以）─────
 const a3ToCountry = new Map(countries.map((c) => [c.info.a3, c]));
+if (a3ToCountry.has('SDS')) a3ToCountry.set('SSD', a3ToCountry.get('SDS'));
 const toCityRec = (x) => ({ id: `${x[6]}:${x[0]}`, en: x[0], zh: x[1], lon: x[2], lat: x[3], pop: x[4], cap: x[5] });
 const search = { results: [], sel: 0 };
 // 按开头找：打 C → C 开头的国家（按字母排）和 C 开头的大城市（按人口排）
@@ -1842,6 +1905,7 @@ addEventListener('keydown', (e) => {
 // 中文 / English 切换
 function refreshLanguage() {
   applyI18n();
+  if (NATIVE) $('#saveBtn').textContent = t('saveApp');
   markSeg('#langBtn', getLang());
   markSeg('#styleBtn', TOON.value > 0.5 ? 'fun' : 'real');
   $('#handBtn').textContent = t(hand.on ? 'handOff' : 'hand');
@@ -1852,6 +1916,7 @@ function refreshLanguage() {
   if (save.open) { renderCountryList(); renderCityList(); }
   if (cityCard.open) { $('#ccName').textContent = cityName(cityCard.city); const n = cityPhotoCount(cityCard.city); $('#ccSub').textContent = n ? t('nPhotos', { n }) : t('noPhotos'); }
   if (typeof cities !== 'undefined') cities.restyle();
+  fpUI?.refreshLanguage();
 }
 // 「中文 / EN」「写实 / 好玩」：现在用的那个亮起来；点哪一边就换到哪一边，点中间就切换
 function markSeg(sel, v) {
@@ -1867,7 +1932,8 @@ $('#langBtn').onclick = (e) => {
 };
 
 addEventListener('keydown', (e) => {
-  if (e.target.tagName === 'INPUT') return;
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+  if (fpUI?.visitedOpen) return;
   if (e.key === 'Escape') { if (lightbox.open) closeLightbox(); else if (cityCard.open) closeCityCard(); else if (save.open) closeSavePanel(); else closeAlbum(); }
   if (e.key === 'g' && album.open) setAlbumMode(album.mode === 'scatter' ? 'grid' : 'scatter');
 });
@@ -2511,8 +2577,16 @@ function onResize() {
 addEventListener('resize', onResize);
 
 // ───────────────────────── 开始 ─────────────────────────
+fpUI = initFootprint({
+  t, getLang, fp, store, countries, byKey, a3ToCountry, places, cname, cityName, toCityRec, countryAt, citiesOfCountry, toast,
+  refreshCounts, getCounts: () => counts, openAlbum, getAlbum: () => album, drawBase,
+  openLightboxRec: (rec) => openLightbox({ rec, url: rec.blob ? URL.createObjectURL(rec.blob) : `thumbs/${rec.id}.jpg` }),
+});
+await fpUI.loadProfile();
+document.body.classList.toggle('native', NATIVE);
 drawHover(null);
 await refreshCounts();
+if (!fpUI.onboarded) setTimeout(() => fpUI.openVisited(), 1200); // 第一次打开：问去过哪些国家
 updateAlbumUI();
 
 // 飞进国家后显示城市
@@ -2595,6 +2669,7 @@ window.__wt = {
   store,
   refreshCounts,
   saveFiles,
+  fpUI: () => fpUI,
   dbg: { scene, sky, stars, milkyDust, clusters, renderer, camera },
   bench(n = 20) {
     const gl = renderer.getContext();
