@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- App Store apps must run in the sandbox -->
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+	<!-- Satellite imagery (Esri) is loaded from the internet -->
+	<key>com.apple.security.network.client</key>
+	<true/>
+	<!-- Read the photos the user picks or drops in -->
+	<key>com.apple.security.files.user-selected.read-only</key>
+	<true/>
+	<!-- No camera for now: hand gestures are switched off in the app -->
+</dict>
+</plist>

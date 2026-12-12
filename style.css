@@ -403,3 +403,6 @@ body.searching #albumEmpty, body.searching #cityCard { display: none !important;
 #credit { display: inline-block; margin-top: 3px; font-size: 11px; color: rgba(255,255,255,0.38); text-decoration: none; pointer-events: auto; letter-spacing: 0.3px; transition: color 0.2s; }
 #credit:hover { color: rgba(255,255,255,0.85); }
 body.toon #credit { color: rgba(255,255,255,0.6); }
+
+/* Mac app：左上角留位置给窗口的红黄绿按钮 */
+.mac-app #brand { top: calc(46px + var(--safe-t)); }

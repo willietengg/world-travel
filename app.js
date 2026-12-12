@@ -5,10 +5,13 @@ import { feature } from 'topojson-client';
 import { createSpace } from './space.js?v=7';
 import { createTrail } from './trail.js?v=1';
 import { createCities } from './cities.js?v=13';
-import { t, getLang, setLang, applyI18n } from './i18n.js?v=6';
+import { t, getLang, setLang, applyI18n } from './i18n.js?v=7';
 
-const IMG = 'https://cdn.jsdelivr.net/npm/three-globe@2.31.1/example/';
-const ATLAS = 'https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json';
+// Mac app 版会在载入前设定 window.WT_APP：用 app 里面的本地文件；手势和摄像头先关掉
+const APP = window.WT_APP || null;
+const GESTURES = !APP || !!APP.gestures;
+const IMG = APP ? './vendor/' : 'https://cdn.jsdelivr.net/npm/three-globe@2.31.1/example/';
+const ATLAS = APP ? './vendor/countries-110m.json' : 'https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json';
 const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/';
 const MP = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
 const HAND_MODEL =
@@ -1474,7 +1477,7 @@ function updateHint() {
   if (!album.open) {
     hintEl.textContent = hand.on
       ? t('hintGlobeHand')
-      : t(IS_MOBILE ? 'hintGlobeMobile' : 'hintGlobe');
+      : t(IS_MOBILE ? 'hintGlobeMobile' : GESTURES ? 'hintGlobe' : 'hintGlobeNoHand');
   } else if (album.mode === 'scatter') {
     hintEl.textContent = hand.on
       ? t('hintScatterHand')
@@ -1704,6 +1707,7 @@ $('#lbDelete').onclick = async () => {
   openAlbum(album.country, { keepMode: true });
 };
 $('#handBtn').onclick = () => (hand.on ? stopHand() : startHand());
+if (!GESTURES) $('#handBtn').style.display = 'none';
 
 // 城市小卡片：点城市（或城市的小点）后出现，可以上传照片到这个城市
 const cityCard = { open: false, city: null };
@@ -2015,7 +2019,7 @@ const camCtx = $('#camDraw').getContext('2d');
 const GESTURE_KEY = { open: 'gOpen', point: 'gPoint', two: 'gTwo', fist: 'gFist', other: 'gOther', none: 'gNone' };
 
 async function startHand() {
-  if (hand.starting) return;
+  if (!GESTURES || hand.starting) return;
   hand.starting = true;
   $('#handBtn').textContent = t('handLoading');
   try {
@@ -2590,6 +2594,7 @@ window.__wt = {
   countries,
   store,
   refreshCounts,
+  saveFiles,
   dbg: { scene, sky, stars, milkyDust, clusters, renderer, camera },
   bench(n = 20) {
     const gl = renderer.getContext();

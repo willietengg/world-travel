@@ -1,2 +1,6 @@
 .claude/
 .DS_Store
+mac/vendor/
+mac/web/
+mac/build/
+xcuserdata/
